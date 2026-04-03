@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile app/components/styles.py)",
+      "Bash(python3 -m py_compile app/components/charts.py)",
+      "Bash(python3 -m py_compile app/components/metric_cards.py)",
+      "Bash(python3 -m py_compile app/pages/home.py)",
+      "Bash(python3 -m py_compile app/pages/risk_analysis.py)",
+      "Bash(python3 -m py_compile app/pages/scenario.py)",
+      "Bash(python3 -m py_compile app/pages/methodology.py)",
+      "Bash(python3 -m py_compile app/pages/about.py)",
+      "Bash(python3 -m pytest tests/ -q)",
+      "Bash(pip3 -q install pytest)",
+      "Bash(python3 -m py_compile app/app.py)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(/Users/elifgungen/Downloads/RiskTwin-main/.venv/bin/python3 -c \"import streamlit; print\\(streamlit.__version__\\)\")",
+      "Bash(pip3 install:*)",
+      "Bash(curl -s http://localhost:4040/api/tunnels)",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(data[''''tunnels''''][0][''''public_url'''']\\)\")",
+      "Bash(/Users/elifgungen/Library/Python/3.9/bin/ngrok --version)",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); tunnels=data.get\\(''''tunnels'''',[]\\); print\\(tunnels[0][''''public_url''''] if tunnels else ''''No tunnels yet''''\\)\")",
+      "Read(//Users/elifgungen/Library/**)",
+      "Read(//private/tmp/**)",
+      "Bash(python3 -c \"from pyngrok.conf import PyngrokConfig; print\\(PyngrokConfig\\(\\).ngrok_path\\)\")",
+      "Bash(git --version)",
+      "Bash(gh auth:*)"
+    ]
+  }
+}

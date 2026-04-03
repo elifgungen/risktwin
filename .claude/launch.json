@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "risktwin",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "source /Users/elifgungen/Downloads/RiskTwin-main/.venv/bin/activate && cd /Users/elifgungen/Downloads/RiskTwin-main/app && streamlit run app.py --server.headless true --server.port $PORT"],
+      "port": 8501,
+      "autoPort": true
+    }
+  ]
+}
