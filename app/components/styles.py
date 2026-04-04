@@ -533,11 +533,13 @@ GLOBAL_CSS = """
         margin-bottom: 0.85rem;
     }
     .page-title {
-        font-size: 2.2rem;
-        font-weight: 800;
-        color: #1B4332;
+        font-size: 2.2rem !important;
+        font-weight: 800 !important;
+        color: #1B4332 !important;
         letter-spacing: -0.02em;
-        margin: 0 0 0.65rem;
+        margin: 0 0 0.65rem !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
     .page-summary {
         color: var(--rt-muted);

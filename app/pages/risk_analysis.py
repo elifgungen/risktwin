@@ -113,6 +113,27 @@ def render_risk_analysis(locations, hazard_df, building_df):
         else "ML pipeline hazır, heuristic öncelikli"
     )
 
+    # ── Anlık skor göstergesi (input panelinde) ──
+    risk_band = evaluation["risk_band"]
+    _risk_color = {"Düşük": "#40916C", "Orta": "#F28C28", "Yüksek": "#E63946"}.get(risk_band["label"], "#F28C28")
+    with col_input:
+        st.markdown(f"""
+        <div class="rt-card" style="margin-top:var(--rt-space-md); text-align:center; border-left:4px solid {_risk_color};">
+            <div style="font-size:2rem; font-weight:800; color:{_risk_color};">{evaluation["risk_score"]}</div>
+            <div style="font-size:0.8rem; font-weight:700; color:{_risk_color}; text-transform:uppercase; letter-spacing:0.1em;">{risk_band["label"]} Risk</div>
+            <div style="margin-top:0.5rem; display:flex; justify-content:space-around;">
+                <div style="text-align:center;">
+                    <div style="font-size:1.1rem; font-weight:700; color:var(--rt-text);">{evaluation["project_fit_score"]}</div>
+                    <div style="font-size:0.65rem; color:var(--rt-muted);">Uygunluk</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:0.85rem; font-weight:700; color:var(--rt-text);">{evaluation["inspection_priority"]}</div>
+                    <div style="font-size:0.65rem; color:var(--rt-muted);">Öncelik</div>
+                </div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
     render_summary_grid([
         {"eyebrow": "Seçili Lokasyon", "value": selected_name, "value_size": "var(--rt-text-lg)", "caption": f'{selected_loc["district"]}, {selected_loc["city"]}'},
         {"eyebrow": "Tehlike Skoru", "value": selected_loc["hazard_score"], "value_size": "1.35rem", "value_color": "var(--rt-blue)", "caption": f'{selected_loc["hazard_level"]} bandı'},
@@ -163,8 +184,6 @@ def render_risk_analysis(locations, hazard_df, building_df):
     # ── Skor Kartları ──
     st.markdown('<div class="rt-spacer-md"></div>', unsafe_allow_html=True)
     st.markdown('<div class="section-header">DEĞERLENDİRME SONUÇLARI</div>', unsafe_allow_html=True)
-
-    risk_band = evaluation["risk_band"]
     sc1, sc2, sc3 = st.columns(3)
     with sc1:
         render_score_card("Deprem Risk Skoru", evaluation["risk_score"],
