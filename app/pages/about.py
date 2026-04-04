@@ -2,6 +2,8 @@
 RiskTwin - Hakkında / Yol Haritası Sayfası
 Final Report ile uyumlu: Proje amacı, literatür, özgünlük, mimari, sınırlar ve gelişim planı.
 """
+import os
+import base64
 import streamlit as st
 from components.metric_cards import render_disclaimer, render_summary_grid, render_phase_card
 
@@ -308,6 +310,35 @@ def render_about():
         "BIM (IFC) dosya okuma, TUCBS/belediye açık veri, zemin etüdü katmanı, FastAPI backend, çok kullanıcılı erişim, CI/CD",
         variant="future",
     )
+
+    # ═══════════════════════════════════════
+    # MOBİL ERİŞİM — QR KOD
+    # ═══════════════════════════════════════
+    st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">MOBİL ERİŞİM</div>', unsafe_allow_html=True)
+
+    _qr_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "qr_site.svg")
+    try:
+        with open(_qr_path, "r") as _f:
+            _qr_b64 = base64.b64encode(_f.read().encode()).decode()
+        st.markdown(f"""
+        <div class="rt-card" style="text-align:center; padding:var(--rt-space-xl);">
+            <div style="margin-bottom:var(--rt-space-md);">
+                <img src="data:image/svg+xml;base64,{_qr_b64}" alt="RiskTwin QR" style="width:180px; height:180px;" />
+            </div>
+            <div style="font-size:1.1rem; font-weight:700; color:var(--rt-text); margin-bottom:var(--rt-space-xs);">
+                RiskTwin'i Telefonunuzdan Deneyin
+            </div>
+            <div style="font-size:0.85rem; color:var(--rt-muted); margin-bottom:var(--rt-space-sm);">
+                QR kodu tarayarak mobil cihazınızdan uygulamaya erişin.
+            </div>
+            <div style="font-size:0.75rem; color:var(--rt-subtle); font-family:var(--rt-mono);">
+                aerolithsystems-risktwin.streamlit.app
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    except FileNotFoundError:
+        pass
 
     st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
     render_disclaimer()

@@ -28,7 +28,8 @@
       "Bash(unzip -o /tmp/gh.zip -d /tmp/gh)",
       "Bash(/tmp/gh/gh_2.65.0_macOS_arm64/bin/gh --version)",
       "Bash(python3 -c \":*)",
-      "Bash(python3 -m py_compile src/scoring_engine.py)"
+      "Bash(python3 -m py_compile src/scoring_engine.py)",
+      "Bash(python3:*)"
     ]
   }
 }
