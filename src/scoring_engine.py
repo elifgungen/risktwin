@@ -30,19 +30,38 @@ def _score_soil(soil_class: str) -> float:
 
 
 def _score_age(building_age: int) -> float:
-    """Bina yaşını 0-100 skora çevir."""
-    for t in AGE_THRESHOLDS:
-        if building_age <= t["max_age"]:
-            return t["score"]
-    return 80
+    """
+    Bina yaşını 0-100 skora çevir (sürekli fonksiyon).
+    Genç binalar düşük risk, eski binalar yüksek risk.
+    1999 deprem yönetmeliği sonrası (≤25 yıl) daha güvenli kabul edilir.
+    Piecewise linear: 0→5, 10→15, 25→40, 40→60, 60→78, 80→90, 100→98
+    """
+    breakpoints = [(0, 5), (10, 15), (25, 40), (40, 60), (60, 78), (80, 90), (100, 98)]
+    age = max(0, min(100, building_age))
+    for i in range(len(breakpoints) - 1):
+        x0, y0 = breakpoints[i]
+        x1, y1 = breakpoints[i + 1]
+        if age <= x1:
+            t = (age - x0) / (x1 - x0) if x1 != x0 else 0
+            return round(y0 + t * (y1 - y0), 1)
+    return breakpoints[-1][1]
 
 
 def _score_floors(floor_count: int) -> float:
-    """Kat sayısını 0-100 skora çevir."""
-    for t in FLOOR_THRESHOLDS:
-        if floor_count <= t["max_floors"]:
-            return t["score"]
-    return 80
+    """
+    Kat sayısını 0-100 skora çevir (sürekli fonksiyon).
+    Az katlı binalar düşük risk, yüksek katlı binalar artan risk.
+    Piecewise linear: 1→8, 3→18, 5→32, 7→45, 10→58, 15→72, 20→82, 30→92, 40→98
+    """
+    breakpoints = [(1, 8), (3, 18), (5, 32), (7, 45), (10, 58), (15, 72), (20, 82), (30, 92), (40, 98)]
+    floors = max(1, min(40, floor_count))
+    for i in range(len(breakpoints) - 1):
+        x0, y0 = breakpoints[i]
+        x1, y1 = breakpoints[i + 1]
+        if floors <= x1:
+            t = (floors - x0) / (x1 - x0) if x1 != x0 else 0
+            return round(y0 + t * (y1 - y0), 1)
+    return breakpoints[-1][1]
 
 
 def _score_system(structural_system: str) -> float:
