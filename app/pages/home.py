@@ -1,6 +1,6 @@
 """
 RiskTwin - Ana Sayfa / Proje Tanıtımı
-Yarışma showcase sayfası: Hero, Problem, Çözüm, Nasıl Çalışır, Veri Kaynakları, Yol Haritası.
+Final Report ile uyumlu: Hero, Problem, Çözüm, Nasıl Çalışır, Veri Kaynakları, Yol Haritası.
 """
 import streamlit as st
 from components.metric_cards import (
@@ -19,10 +19,11 @@ def render_home():
     st.markdown("""
     <div class="hero-section">
         <div class="hero-main">
-            <div class="hero-kicker">Risk Intelligence Command</div>
+            <div class="hero-kicker">Explainable Risk Decision Support</div>
             <div class="hero-title">RiskTwin</div>
             <div class="hero-subtitle">
-                Deprem riski, proje uygunluğu ve inceleme önceliğini tek karar yüzeyinde birleştiren açıklanabilir risk motoru.
+                Belediye envanteri, hazard bağlamı, olay-bazlı hasar kanıtı ve açıklanabilir karar desteğini
+                Digital Twin veri modelinde birleştiren deprem risk karar destek sistemi.
             </div>
             <div class="hero-meta-grid">
                 <div class="hero-meta-card">
@@ -45,10 +46,11 @@ def render_home():
         </div>
         <div class="hero-side">
             <div class="hero-side-card hero-side-card--signal">
-                <div class="hero-side-label">Canlı Operasyon Özeti</div>
-                <div class="hero-side-value">Risk taraması için okunabilir komuta yüzeyi</div>
+                <div class="hero-side-label">Karar Destek Omurgası</div>
+                <div class="hero-side-value">Event-aware, explainable, Digital Twin tabanlı</div>
                 <div class="hero-side-desc">
-                    Amaç güzel görünen bir demo değil; belediye, geliştirici ve teknik ekip için aynı veriyi aynı cümlelerle okutmak.
+                    Amaç güzel görünen bir demo değil; belediye, geliştirici ve teknik ekip için
+                    aynı veriyi aynı karar zincirine bağlamak.
                 </div>
                 <div class="hero-signal-list">
                     <div class="hero-signal-item">
@@ -56,20 +58,19 @@ def render_home():
                         <div class="hero-signal-item__value">Risk + Uygunluk + Öncelik</div>
                     </div>
                     <div class="hero-signal-item">
-                        <div class="hero-signal-item__label">Arayüz Tonu</div>
-                        <div class="hero-signal-item__value">Kurumsal, teknik, izlenebilir</div>
+                        <div class="hero-signal-item__label">Çekirdek Katman</div>
+                        <div class="hero-signal-item__value">Hazard Bağlamı + Kırılganlık + Kanıt</div>
                     </div>
                     <div class="hero-signal-item">
-                        <div class="hero-signal-item__label">Çekirdek Mod</div>
-                        <div class="hero-signal-item__value">Heuristic-first, ML-ready</div>
+                        <div class="hero-signal-item__label">Mimari</div>
+                        <div class="hero-signal-item__value">Heuristic-first, ML-ready, Digital Twin</div>
                     </div>
                 </div>
             </div>
             <div class="hero-side-card hero-side-card--command">
-                <div class="hero-side-label">Bu Ekranda Ne Farklı?</div>
+                <div class="hero-side-label">Akademik Kimlik</div>
                 <div class="hero-side-desc">
-                    Ürün mesajı artık kart kümeleri, editorial bloklar ve sinyal panelleriyle sunuluyor.
-                    Tek tek widget değil, daha net bir ürün kabuğu hissi hedefleniyor.
+                    Explainable, event-aware, Digital Twin tabanlı deprem risk karar destek sistemi.
                 </div>
             </div>
         </div>
@@ -83,34 +84,35 @@ def render_home():
         <div class="editorial-grid">
             <div class="editorial-card editorial-card--accent">
                 <div class="summary-eyebrow">Ürün Vaadi</div>
-                <h3 class="editorial-title">Parçalı saha verisini tek karar yüzeyinde toplamak.</h3>
+                <h3 class="editorial-title">Deprem olmadan önce hangi yapıların daha kırılgan, daha öncelikli olduğunu açıklanabilir biçimde ayırt etmek.</h3>
                 <p class="editorial-text">
                     RiskTwin bir dashboard koleksiyonu değil. Belediyenin risk taraması, geliştiricinin proje ön analizi
-                    ve teknik ekibin inceleme önceliği aynı yüzeyde aynı veri ailesiyle okunur.
+                    ve teknik ekibin inceleme önceliği aynı yüzeyde, aynı hazard bağlamı ve kırılganlık verileriyle okunur.
+                    Her binaya aynı refleksle yaklaşmak yerine, önceden önceliklendirme yapabilmek temel hedeftir.
                 </p>
             </div>
             <div class="editorial-card">
-                <div class="summary-eyebrow">Neden Şimdi?</div>
+                <div class="summary-eyebrow">Neden RiskTwin?</div>
                 <div class="editorial-list">
                     <div class="editorial-item">
-                        <div class="editorial-item__code">ER</div>
+                        <div class="editorial-item__code">RP</div>
                         <div>
-                            <div class="editorial-item__title">Erken tarama zorunlu hale geldi</div>
-                            <div class="editorial-item__desc">Riski sahada geç fark etmek artık operasyonel olarak pahalı.</div>
+                            <div class="editorial-item__title">Reaktiften proaktife geçiş</div>
+                            <div class="editorial-item__desc">Deprem sonrası reaksiyon mantığı can kaybı ve kaynak israfı riskini artırır. Önceden önceliklendirme şarttır.</div>
                         </div>
                     </div>
                     <div class="editorial-item">
-                        <div class="editorial-item__code">KD</div>
+                        <div class="editorial-item__code">HB</div>
                         <div>
-                            <div class="editorial-item__title">Karar bütçeleri daha görünür olmalı</div>
-                            <div class="editorial-item__desc">İnceleme, güçlendirme ve dönüşüm sıralaması veriyle savunulabilmeli.</div>
+                            <div class="editorial-item__title">Hazard bağlamı olmadan karar verilemez</div>
+                            <div class="editorial-item__desc">İki benzer yapı tamamen farklı tehlike bağlamlarında bulunabilir. Mekânsal zeka zorunludur.</div>
                         </div>
                     </div>
                     <div class="editorial-item">
-                        <div class="editorial-item__code">UX</div>
+                        <div class="editorial-item__code">EH</div>
                         <div>
-                            <div class="editorial-item__title">Hedef sadece mockup değil</div>
-                            <div class="editorial-item__desc">Streamlit içinde ürünleşebilir ve okunabilir bir kabuk tasarlanıyor.</div>
+                            <div class="editorial-item__title">Parçalı değerlendirme ekonomik hata üretir</div>
+                            <div class="editorial-item__desc">Yanlış risk önceliklendirmesi yalnız teknik hata değil, güçlendirme bütçesinde ciddi maliyet zaafiyetine yol açar.</div>
                         </div>
                     </div>
                 </div>
@@ -131,16 +133,20 @@ def render_home():
     with pc1:
         st.markdown("""
         <div class="rt-card">
-            <h3 style="color:var(--rt-text); margin-top:0;">Parçalı Değerlendirme, Geç Kalan Kararlar</h3>
+            <h3 style="color:var(--rt-text); margin-top:0;">Deprem Öncesi Önceliklendirme Eksikliği</h3>
             <p style="color:var(--rt-text); line-height:1.7; font-size:0.95rem;">
-            Türkiye'de bina ve proje kararları çoğu zaman deprem tehlikesi, yapı özellikleri ve mekânsal veriler
-            arasında <strong style="color:var(--rt-amber);">parçalı biçimde</strong> değerlendiriliyor.
-            Bu durum riskin geç fark edilmesine, yanlış önceliklendirmeye ve yavaş karar süreçlerine yol açıyor.
+            Depremle ilgili asıl problem çoğu zaman yalnızca deprem anı değildir. Asıl problem,
+            <strong style="color:var(--rt-amber);">deprem öncesinde hangi yapının daha dikkat gerektirdiğini yeterince ayırt edememek</strong>
+            ve deprem sonrasında çok büyük bir bina stoğu üzerinde zaman baskısı altında karar vermek zorunda kalmaktır.
             </p>
             <p style="color:var(--rt-text); line-height:1.7; font-size:0.95rem;">
-            Mevcut süreçler <strong style="color:var(--rt-red);">uzman bağımlı, zaman alıcı ve yüksek maliyetli</strong>.
-            Milyonlarca yapının ön değerlendirmesi ölçeklenebilir bir yaklaşım gerektiriyor.
+            Eğer süreçler yalnız deprem sonrası reaksiyon mantığıyla yürütülürse üç büyük sorun ortaya çıkar:
             </p>
+            <ol style="color:var(--rt-text); line-height:1.8; font-size:0.95rem;">
+                <li><strong style="color:var(--rt-red);">Sınırlı insan kaynağı ve saha kapasitesi</strong> yanlış yere harcanabilir</li>
+                <li><strong style="color:var(--rt-red);">Gerçekten yüksek öncelikli yapılar</strong> zamanında ele alınamayabilir</li>
+                <li>Düşük öncelikli yapılara aşırı müdahale edilirken <strong style="color:var(--rt-red);">yüksek riskli alanlar gölgede kalabilir</strong></li>
+            </ol>
         </div>
         """, unsafe_allow_html=True)
     with pc2:
@@ -164,17 +170,17 @@ def render_home():
     with sol1:
         render_feature_card(
             "RT", "Deprem Risk Taraması",
-            "Bina ve lokasyon parametrelerini deprem tehlikesi verileriyle birleştirerek hızlı ve açıklanabilir risk skoru üretir."
+            "Bina parametrelerini hazard bağlamı (fay yakınlığı, zemin tehlikesi, sarsıntı profili) ile birleştirerek açıklanabilir risk skoru üretir."
         )
     with sol2:
         render_feature_card(
             "PQ", "Proje Uygunluk Kıyası",
-            "Mevcut veya planlanan yapıların deprem bölgesine uygunluğunu değerlendirir ve proje uygunluk skoru hesaplar."
+            "Yapıların deprem bölgesine uygunluğunu kırılganlık (vulnerability) perspektifinden değerlendirir ve proje uygunluk skoru hesaplar."
         )
     with sol3:
         render_feature_card(
             "IO", "İnceleme Önceliği",
-            "Risk seviyesine göre detaylı inceleme ve güçlendirme önceliği belirler, karar vericilere yol haritası sunar."
+            "Risk seviyesine göre inceleme önceliği ve uyarı semantiği belirler. Hangi bina önce incelenmeli ve bu karar neden verildi?"
         )
 
     st.markdown(
@@ -182,8 +188,8 @@ def render_home():
         <div class="rt-card rt-card--compact" style="margin-top:var(--rt-space-md);">
             <div class="summary-eyebrow">Çözüm Çerçevesi</div>
             <div class="summary-caption">
-                RiskTwin tek bir skor üreten araç değil; lokasyon, yapı durumu ve müdahale alternatiflerini
-                aynı karar ailesine bağlayan kurumsal bir ön değerlendirme katmanıdır.
+                RiskTwin yeni bir hasar sınıflandırıcı yarışına girmemektedir.
+                Explainable, event-aware, bina düzeyi karar destek sistemi kurmaktadır.
             </div>
         </div>
         """,
@@ -218,7 +224,7 @@ def render_home():
     with d1:
         render_feature_card(
             "AF", "AFAD",
-            "Deprem tehlike verisi. Lokasyon bazlı hazard input olarak kullanılır."
+            "Deprem tehlike verisi ve hazard bağlamı. Lokasyon bazlı tehlike profili üretilir."
         )
     with d2:
         render_feature_card(
@@ -248,13 +254,13 @@ def render_home():
         st.markdown("""
         <div class="rt-card">
             <div class="rt-feature-highlight">Açıklanabilir Skor</div>
-            <div class="rt-feature-highlight__desc">Her skor kararı Türkçe doğal dil ile açıklanır. Hangi faktörler riski artırıyor, neden bu öncelik verildi?</div>
+            <div class="rt-feature-highlight__desc">Explainability isteğe bağlı bir süs değil, akademik ve kurumsal meşruiyet sağlayan ana bileşendir. Her skor kararı Türkçe doğal dil ile açıklanır.</div>
         </div>
         """, unsafe_allow_html=True)
         st.markdown("""
         <div class="rt-card">
             <div class="rt-feature-highlight">Harita Destekli Analiz</div>
-            <div class="rt-feature-highlight__desc">Folium tabanlı interaktif harita ile lokasyon bazlı risk görselleştirmesi ve mahalle sınırları.</div>
+            <div class="rt-feature-highlight__desc">Folium tabanlı interaktif harita ile hazard bağlamı ve lokasyon bazlı risk görselleştirmesi.</div>
         </div>
         """, unsafe_allow_html=True)
     with f2:
@@ -266,8 +272,8 @@ def render_home():
         """, unsafe_allow_html=True)
         st.markdown("""
         <div class="rt-card">
-            <div class="rt-feature-highlight">ML-Ready Mimari</div>
-            <div class="rt-feature-highlight__desc">Heuristic baseline + eğitilebilir ML pipeline. Veri toplandıkça supervised modele geçiş hazır.</div>
+            <div class="rt-feature-highlight">Hibrit Mimari: Heuristic + ML</div>
+            <div class="rt-feature-highlight__desc">Heuristic ile başla, veri toplandıkça ML'e geç. Etiketli veri gerektirmez, hemen çalışır, uzmanlar doğrulayabilir. Veri büyüdükçe supervised modele geçiş hazır.</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -281,19 +287,19 @@ def render_home():
     render_phase_card(
         "FAZ 1 — ŞU AN",
         "Heuristic MVP + Baseline ML",
-        "Kural tabanlı skorlama, senaryo karşılaştırma, açıklanabilir çıktı, demo veri seti, Streamlit dashboard",
+        "Kural tabanlı skorlama, hazard bağlamı entegrasyonu, event-aware bina kaydı, senaryo karşılaştırma, açıklanabilir çıktı, demo veri seti, Streamlit dashboard",
         variant="active",
     )
     render_phase_card(
         "FAZ 2 — YAKIN GELECEK",
         "Gerçek Veri + Supervised Model",
-        "AFAD/OSM otomatik entegrasyon, çoklu şehir, hasar etiketli veri ile model eğitimi, SHAP açıklanabilirlik",
+        "AFAD/OSM otomatik entegrasyon, çoklu şehir, hasar etiketli veri ile supervised model eğitimi, SHAP açıklanabilirlik, PostGIS, provenance-rich kayıt",
         variant="default",
     )
     render_phase_card(
         "FAZ 3 — VİZYON",
         "Derin Entegrasyon + BIM",
-        "TUCBS/belediye açık veri, BIM dosya okuma, zemin etüdü katmanı, API layer, çok kullanıcılı erişim",
+        "BIM (IFC) dosya okuma, TUCBS/belediye açık veri entegrasyonu, zemin etüdü katmanı, FastAPI backend, çok kullanıcılı erişim, CI/CD",
         variant="future",
     )
 

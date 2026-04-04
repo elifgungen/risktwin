@@ -23,7 +23,10 @@
       "Read(//private/tmp/**)",
       "Bash(python3 -c \"from pyngrok.conf import PyngrokConfig; print\\(PyngrokConfig\\(\\).ngrok_path\\)\")",
       "Bash(git --version)",
-      "Bash(gh auth:*)"
+      "Bash(gh auth:*)",
+      "Bash(curl -sL https://github.com/cli/cli/releases/download/v2.65.0/gh_2.65.0_macOS_arm64.zip -o /tmp/gh.zip)",
+      "Bash(unzip -o /tmp/gh.zip -d /tmp/gh)",
+      "Bash(/tmp/gh/gh_2.65.0_macOS_arm64/bin/gh --version)"
     ]
   }
 }

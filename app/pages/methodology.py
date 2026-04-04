@@ -1,6 +1,6 @@
 """
 RiskTwin - Veri ve Metodoloji Sayfası
-Jüri ve teknik inceleme için: veri kaynakları, scoring, explainability, ML readiness.
+Final Report ile uyumlu: Hazard bağlamı, veri kaynakları, scoring, explainability, ML readiness.
 """
 import streamlit as st
 import pandas as pd
@@ -18,9 +18,10 @@ def render_methodology():
         <div class="page-kicker">Evidence Layer</div>
         <h1 class="page-title">Veri ve Metodoloji</h1>
         <p class="page-summary">
-            Skorlama mantığı, veri kaynakları ve ML altyapısı hakkında teknik çerçeve.
+            Hazard bağlamı, skorlama mantığı, veri kaynakları ve hibrit ML altyapısı hakkında teknik çerçeve.
         </p>
         <div class="page-tags">
+            <span class="page-tag">Hazard bağlamı</span>
             <span class="page-tag">Veri kaynakları</span>
             <span class="page-tag">Ağırlık mantığı</span>
             <span class="page-tag">ML hazırlığı</span>
@@ -36,7 +37,50 @@ def render_methodology():
     ])
 
     # ═══════════════════════════════════════
-    # 1. VERİ KAYNAKLARI
+    # 1. HAZARD BAĞLAMI
+    # ═══════════════════════════════════════
+    st.markdown('<div class="section-header">HAZARD BAĞLAMI</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="rt-card">
+        <p style="color:var(--rt-text); font-size:0.95rem; line-height:1.8;">
+            <strong style="color:var(--rt-text);">Hazard bağlamı, riskin tamamı değildir.</strong>
+            Ayrıca hasar kanıtı da değildir. Hazard bağlamı, bir binanın bulunduğu konumun
+            <strong style="color:var(--rt-blue);">deprem tehlikesi karakterini anlatan fiziksel çevre katmanıdır</strong>.
+        </p>
+        <div class="rt-grid-2" style="gap:var(--rt-space-lg); margin-top:var(--rt-space-md);">
+            <div>
+                <div class="rt-accent-text" style="margin-bottom:var(--rt-space-sm);">Bileşenler</div>
+                <ul style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8; margin:0; padding-left:1.2rem;">
+                    <li>Fay yakınlığı ve fay etkinliği</li>
+                    <li>Beklenen sarsıntı profili</li>
+                    <li>Jeolojik birim</li>
+                    <li>Zeminsel tehlike özellikleri</li>
+                    <li>Sıvılaşma, zemin büyütmesi, heyelan benzeri ek yer etkileri</li>
+                </ul>
+            </div>
+            <div>
+                <div class="rt-accent-text" style="margin-bottom:var(--rt-space-sm);">Kavramsal Ayrım</div>
+                <ul style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8; margin:0; padding-left:1.2rem;">
+                    <li><strong>Hazard bağlamı:</strong> yerin tehlike profili</li>
+                    <li><strong>Kırılganlık (vulnerability):</strong> binanın bu tehlikeye nasıl tepki vereceği</li>
+                    <li><strong>Damage evidence:</strong> deprem sonrası gözlenen hasar kanıtı</li>
+                    <li><strong>Risk:</strong> bu katmanların karar bağlamı içinde birlikte değerlendirilmiş sonucu</li>
+                </ul>
+            </div>
+        </div>
+        <div class="rt-card__footer" style="color:var(--rt-text);">
+            Eğer bina yalnız bina özellikleri üzerinden değerlendirilirse, iki benzer yapının tamamen farklı tehlike
+            bağlamlarında bulunabileceği gözden kaçabilir. Bu nedenle hazard bağlamı bir ek özellik değil,
+            <strong>sistemin çekirdek karar katmanlarından biridir</strong>.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
+
+    # ═══════════════════════════════════════
+    # 2. VERİ KAYNAKLARI
     # ═══════════════════════════════════════
     st.markdown('<div class="section-header">VERİ KAYNAKLARI</div>', unsafe_allow_html=True)
 
@@ -103,7 +147,7 @@ def render_methodology():
     st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
 
     # ═══════════════════════════════════════
-    # 2. SKORLAMA METODOLOJİSİ
+    # 3. SKORLAMA METODOLOJİSİ
     # ═══════════════════════════════════════
     st.markdown('<div class="section-header">SKORLAMA METODOLOJİSİ</div>', unsafe_allow_html=True)
 
@@ -157,7 +201,51 @@ def render_methodology():
     st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
 
     # ═══════════════════════════════════════
-    # 3. AÇIKLANABİLİRLİK
+    # 4. VERİ BOŞLUĞU YÖNETİMİ
+    # ═══════════════════════════════════════
+    st.markdown('<div class="section-header">VERİ BOŞLUĞU YÖNETİMİ</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="rt-card">
+        <p style="color:var(--rt-text); font-size:0.95rem; line-height:1.8; margin-bottom:var(--rt-space-md);">
+            RiskTwin'in en kritik tasarım tercihlerinden biri, <strong style="color:var(--rt-blue);">eksik veriyi inkâr etmek yerine onu yönetmektir</strong>.
+        </p>
+        <div class="rt-grid-2" style="gap:var(--rt-space-lg);">
+            <div>
+                <div class="rt-accent-text" style="margin-bottom:var(--rt-space-sm);">Birincil Veri Hattı</div>
+                <ul style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8; margin:0; padding-left:1.2rem;">
+                    <li>Kurumlar tarafından sağlanan hazard verileri</li>
+                    <li>Belediye bina envanteri</li>
+                    <li>Geçmiş deprem hasarı ve dayanıklılık davranışı</li>
+                </ul>
+            </div>
+            <div>
+                <div class="rt-accent-text" style="margin-bottom:var(--rt-space-sm);">İkincil Veri Hattı</div>
+                <ul style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8; margin:0; padding-left:1.2rem;">
+                    <li>Eski envanter + yeni post-deprem gözlem eşleştirmesi</li>
+                    <li>Açık veri tabanları ve benchmark</li>
+                    <li>Kontrollü proxy kullanımı</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top:var(--rt-space-md);">
+            <div class="rt-accent-text" style="margin-bottom:var(--rt-space-sm);">Eksik Alan Karar Zinciri</div>
+            <ol style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8; margin:0; padding-left:1.2rem;">
+                <li>Açık kaynakta kesin eşleşme varsa <strong>doğrudan doldur</strong></li>
+                <li>Semantik olarak savunulabilir proxy varsa <strong>kullan</strong></li>
+                <li>Aksi durumda <strong>unknown/pending</strong> bırak</li>
+            </ol>
+        </div>
+        <div class="rt-card__footer" style="color:var(--rt-text);">
+            <strong>İlke:</strong> Şeffaflık, güvenin ön koşuludur. Eksik veriyi gizlemektense görünür kılmak daha doğrudur.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
+
+    # ═══════════════════════════════════════
+    # 5. AÇIKLANABİLİRLİK
     # ═══════════════════════════════════════
     st.markdown('<div class="section-header">AÇIKLANABİLİRLİK YAKLAŞIMI</div>', unsafe_allow_html=True)
 
@@ -165,7 +253,8 @@ def render_methodology():
     <div class="rt-card">
         <div class="rt-accent-text" style="margin-bottom:0.75rem;">Kural Tabanlı Doğal Dil Açıklama</div>
         <p style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.7;">
-            Her risk değerlendirmesi sonucunda sistem, Türkçe doğal dil ile açıklama üretir:
+            Her risk değerlendirmesi sonucunda sistem, Türkçe doğal dil ile açıklama üretir.
+            Explainability isteğe bağlı bir süs değil, akademik ve kurumsal meşruiyet sağlayan ana bileşendir.
         </p>
         <ul style="color:var(--rt-text); font-size:var(--rt-text-base); line-height:1.8;">
             <li>Riski en fazla artıran <strong style="color:var(--rt-text);">ilk 3 faktör</strong> belirlenir</li>
@@ -182,7 +271,7 @@ def render_methodology():
     st.markdown('<div class="rt-spacer-lg"></div>', unsafe_allow_html=True)
 
     # ═══════════════════════════════════════
-    # 4. ML READINESS / BASELINE
+    # 6. ML READINESS / BASELINE
     # ═══════════════════════════════════════
     st.markdown('<div class="section-header">ML ALT YAPISI VE BASELINE MODEL</div>', unsafe_allow_html=True)
 
@@ -206,7 +295,7 @@ def render_methodology():
                 <li>Gerçek etiketli veri geldiğinde supervised model eğitilir</li>
             </ol>
             <div class="rt-card__footer">
-                Pipeline: feature_engineering.py → train.py → predict.py
+                Pipeline: feature_engineering.py &rarr; train.py &rarr; predict.py
             </div>
         </div>
         """, unsafe_allow_html=True)

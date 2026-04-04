@@ -30,13 +30,13 @@ def render_risk_analysis(locations, hazard_df, building_df):
         <div class="page-kicker">Interactive Evaluation</div>
         <h1 class="page-title">Risk Analizi</h1>
         <p class="page-summary">
-            Bina parametrelerini girin, deprem risk skoru ile inceleme önceliğini görün
-            ve etkili faktörleri yorumlayın.
+            Bina parametrelerini hazard bağlamı ile birleştirerek deprem risk skoru,
+            inceleme önceliği ve açıklanabilir faktör analizi üretin.
         </p>
         <div class="page-tags">
-            <span class="page-tag">Harita destekli</span>
+            <span class="page-tag">Hazard bağlamı</span>
             <span class="page-tag">Açıklanabilir skor</span>
-            <span class="page-tag">ML-ready</span>
+            <span class="page-tag">İnceleme önceliği</span>
         </div>
     </div>
     """, unsafe_allow_html=True)

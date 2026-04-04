@@ -21,7 +21,7 @@ def render_scenario(locations):
         <div class="page-kicker">Scenario Modeling</div>
         <h1 class="page-title">Senaryo Karşılaştırma</h1>
         <p class="page-summary">
-            Güçlendirme, kat azaltma ve alternatif senaryoların risk etkisini karşılaştırın.
+            Güçlendirme, kat azaltma ve alternatif senaryoların risk etkisini karşılaştırın. Consequence odaklı çıktı uzayı ile karar desteği.
         </p>
         <div class="page-tags">
             <span class="page-tag">Before / After</span>
