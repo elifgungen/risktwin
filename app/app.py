@@ -49,11 +49,24 @@ if "page" not in st.session_state:
 
 PAGES = ["Proje Tanıtımı", "Risk Analizi", "Senaryo Karşılaştırma", "Metodoloji", "Hakkında"]
 
+# ── Query param ile sayfa geçişi (mobil hamburger menüden) ──
+_qp = st.query_params.get("page", None)
+if _qp and _qp in PAGES and st.session_state.page != _qp:
+    st.session_state.page = _qp
+
 # ── Logo yükle ──
 _logo_path = os.path.join(APP_DIR, "static", "logo.svg")
 with open(_logo_path, "r") as _f:
     _logo_svg = _f.read()
 _logo_b64 = base64.b64encode(_logo_svg.encode()).decode()
+
+# ── Hamburger menü linkleri ──
+_active = st.session_state.page
+_menu_items = ""
+for _p in PAGES:
+    _cls = "rt-mobile-menu__item--active" if _p == _active else ""
+    _href = f"?page={_p.replace(' ', '+')}"
+    _menu_items += f'<a href="{_href}" class="rt-mobile-menu__item {_cls}">{_p}</a>\n'
 
 # ── Üst Navigasyon Barı ──
 st.markdown(f"""
@@ -63,9 +76,20 @@ st.markdown(f"""
         <span class="rt-topnav-brand__logo">RiskTwin</span>
         <span class="rt-topnav-brand__badge">Risk Intelligence</span>
     </div>
+    <input type="checkbox" id="rt-hamburger-toggle" class="rt-hamburger-input" />
+    <label for="rt-hamburger-toggle" class="rt-hamburger-btn">
+        <span class="rt-hamburger-line"></span>
+        <span class="rt-hamburger-line"></span>
+        <span class="rt-hamburger-line"></span>
+    </label>
+    <div class="rt-mobile-menu">
+        {_menu_items}
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
+# ── Desktop nav butonları ──
+st.markdown('<div class="rt-nav-desktop">', unsafe_allow_html=True)
 st.markdown('<div class="rt-nav-buttons">', unsafe_allow_html=True)
 nav_cols = st.columns(len(PAGES))
 for col, page_name in zip(nav_cols, PAGES):
@@ -79,6 +103,7 @@ for col, page_name in zip(nav_cols, PAGES):
         ):
             st.session_state.page = page_name
             st.rerun()
+st.markdown('</div>', unsafe_allow_html=True)
 st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown("---")
